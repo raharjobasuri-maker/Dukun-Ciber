@@ -1,0 +1,34 @@
+import streamlit as st
+import pandas as pd
+import plotly.express as px
+
+st.set_page_config(page_title="Dukun Ciber Intelijen", layout="wide")
+
+st.title("🔮 Dukun Ciber: Analisis Strategis Badan Gizi Nasional")
+st.subheader("Target: Tengku Sahdana")
+
+# Simulasi Data Hasil Crawling
+data = {
+    'Sentimen': ['Positif', 'Netral', 'Fokus Operasional'],
+    'Jumlah': [7, 2, 1]
+}
+df = pd.DataFrame(data)
+
+col1, col2 = st.columns([1, 2])
+
+with col1:
+    st.write("### Distribusi Sentimen")
+    fig = px.pie(df, values='Jumlah', names='Sentimen', hole=0.3)
+    st.plotly_chart(fig)
+
+with col2:
+    st.write("### Laporan Intelijen Tajam")
+    st.info("Penunjukan Tengku Sahdana mendapatkan respon positif dari media lokal.")
+    st.markdown("""
+    **Poin Utama:**
+    - **Aktivasi Lapangan**: Fokus pada kolaborasi dengan DPRD dan UMKM lokal.
+    - **Strategi**: Integrasi menu lokal (seperti Labu Lomak) ke dalam program Makan Bergizi (MBG).
+    - **Sentimen**: Optimisme tinggi terkait pemberdayaan masyarakat.
+    """)
+
+st.success("Dashboard siap di-share. Lakukan deployment ke Render/Railway untuk URL publik.")
